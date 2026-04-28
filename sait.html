@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гид по ИИ для уроков физики</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            opacity: 1;
+        }
+
+        .tool-card.hidden {
+            display: none;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .tool-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tool-name {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .tool-desc {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .tool-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tool-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .intro {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Гид по ИИ для уроков физики</h1>
+            <p class="subtitle">Подборка нейросетей для решения задач, объяснения тем и визуализации</p>
+        </header>
+
+        <div class="intro">
+            <h2>Как использовать ИИ на уроках физики</h2>
+            <p>Эти инструменты помогут: решать задачи по физике, строить графики, объяснять формулы, создавать схемы и визуализации физических процессов.</p>
+        </div>
+
+        <div class="search-container">
+            <svg class="search-icon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск по нейросетям...">
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-category="all">Все</button>
+            <button class="filter-btn" data-category="tasks">Решение задач</button>
+            <button class="filter-btn" data-category="explain">Объяснение</button>
+            <button class="filter-btn" data-category="visual">Визуализация</button>
+            <button class="filter-btn" data-category="graphs">Графики</button>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid">
+            <!-- Карточки будут добавлены JS -->
+        </div>
+    </div>
+
+    <script>
+        const tools = [
+            {
+                name: "ChatGPT",
+                category: "explain",
+                desc: "Объясняет сложные физические темы простым языком. Спрашивай про законы Ньютона, термодинамику, оптику.",
+                link: "https://chat.openai.com",
+                icon: "💬"
+            },
+            {
+                name: "Wolfram Alpha",
+                category: "tasks",
+                desc: "Решит математические и физические задачи с пошаговым объяснением. Идеально для механики и электричества.",
+                link: "https://www.wolframalpha.com",
+                icon: "🧮"
+            },
+            {
+                name: "PhET Simulations",
+                category: "visual",
+                desc: "Интерактивные симуляции физических явлений. Показывает движение, волны, электрические поля.",
+                link: "https://phet.colorado.edu",
+                icon: "🎮"
+            },
+            {
+                name: "GeoGebra",
+                category: "graphs",
+                desc: "Строит графики функций, векторные поля, геометрические модели. Отлично для кинематики и динамики.",
+                link: "https://www.geogebra.org",
+                icon: "📈"
+            },
+            {
+                name: "Claude AI",
+                category: "explain",
+                desc: "Подробно объясняет формулы и законы физики. Может составить план решения сложных задач.",
+                link: "https://claude.ai",
+                icon: "🤖"
+            },
+            {
+                name: "Physics GPT",
+                category: "tasks",
+                desc: "Специализированная нейросеть для физики. Решает задачи по механике, термодинамике, электродинамике.",
+                link: "https://energent.ai/physics-gpt",
+                icon: "⚡"
+            },
+            {
+                name: "Desmos",
+                category: "graphs",
+                desc: "Создаёт интерактивные графики функций. Идеально для зависимостей в физике (скорость-время, сила-длина).",
+                link: "https://www.desmos.com/calculator",
+                icon: "📊"
+            },
+            {
+                name: "Google Gemini",
+                category: "visual",
+                desc: "Генерирует схемы, диаграммы и объяснения физических процессов. Может рисовать векторные диаграммы.",
+                link: "https://gemini.google.com",
+                icon: "🎨"
+            }
+        ];
+
+        const toolsGrid = document.getElementById('toolsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function createToolCard(tool) {
+            return `
+                <div class="tool-card" data-category="${tool.category}" data-name="${tool.name.toLowerCase()}">
+                    <span class="tool-category">${tool.icon} ${tool.category === 'tasks' ? 'Решение задач' : tool.category === 'explain' ? 'Объяснение' : tool.category === 'visual' ? 'Визуализация' : 'Графики'}</span>
+                    <h3 class="tool-name">${tool.name}</h3>
+                    <p class="tool-desc">${tool.desc}</p>
+                    <a href="${tool.link}" target="_blank" class="tool-link">Перейти к сервису</a>
+                </div>
+            `;
+        }
+
+        function renderTools(toolsToShow) {
+            toolsGrid.innerHTML = toolsToShow.map(createToolCard).join('');
+        }
+
+        function filterTools() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeCategory = document.querySelector('.filter-btn.active').dataset.category;
+
+            const filtered = tools.filter(tool => {
+                const matchesSearch = tool.name.toLowerCase().includes(searchTerm) || tool.desc.toLowerCase().includes(searchTerm);
+                const matchesCategory = activeCategory === 'all' || tool.category === activeCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            renderTools(filtered);
+        }
+
+        // Initial render
+        renderTools(tools);
+
+        // Event listeners
+        searchInput.addEventListener('input', filterTools);
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filterTools();
+            });
+        });
+    </script>
+</body>
+</html>
